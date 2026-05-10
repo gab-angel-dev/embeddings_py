@@ -1,10 +1,7 @@
 # Embeddings padronizados com 26 dimensões, uma pra cada letra do alfabeto
 
 def gerar_embeddings(text: str) -> list:
-    embedding = [
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0
-    ]
+    embedding = [0] * 26
 
     alfabeto = [
         'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
