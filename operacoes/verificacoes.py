@@ -7,7 +7,10 @@ def verificar_paralelismo(v1: list, v2: list) -> bool:
     valores_k = []
 
     for i in range(len(v1)):
-        k = v1[i] / v2[i]
+        if 0 in v1 or 0 in v2:
+            k = 0
+        else:
+            k = v1[i] / v2[i]
         valores_k.append(k)
     if len(valores_k) == 2:
         if valores_k[0] == valores_k[1]:
@@ -47,6 +50,6 @@ def verificar_coplanaridade(v1: list, v2: list, v3: list) -> float:
 
 
 if __name__ == "__main__":
-    print(verificar_paralelismo([2, 4, 6], [1, 2 ,3]))
+    print(verificar_paralelismo([2, 4, 6], [1, 2, 3]))
     print(verificar_ortogonalidade([1, 2, -1], [3, -1, 1]))
     print(verificar_coplanaridade([1, 0, 0], [0, 1, 0], [1, 1, 0]))
