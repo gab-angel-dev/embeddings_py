@@ -1,6 +1,27 @@
+from operacoes.operacoes_02 import angulo_cosseno
 from operacoes.operacoes_01 import produto_escalar
 
-def calcular_similaridade(lista_v: list, v: list, texto: list):
+def similaridade_cosseno(lista_v: list, v: list, texto: list):
+    results = []
+
+    for i in range(len(lista_v)):
+        valor_cos = angulo_cosseno(lista_v[i], v)
+        results.append(valor_cos)
+
+    maior = max(results)
+
+    for i, result in enumerate(results):
+        if result == maior:
+
+            message = f'''
+            O vetor mais similar foi: {lista_v[i]}
+            Texto correspondente: {texto[i]} 
+            Cosseno: {result}
+            '''
+
+            return message
+
+def similaridade_escalar(lista_v: list, v: list, texto: list):
     results = []
 
     for i in range(len(lista_v)):
@@ -20,14 +41,13 @@ def calcular_similaridade(lista_v: list, v: list, texto: list):
 
             return message
 
-
-
 if __name__ == '__main__':
 
     quant_dimensoes = int(input("Quantidade de dimensões: "))
 
     vetores = [] 
     vetor = []
+    texto = [['teste'], ['teste2']]
 
     while True:
 
@@ -52,5 +72,5 @@ if __name__ == '__main__':
     print(vetor)
 
     
-    result = calcular_similaridade(vetores, vetor)
+    result = similaridade_cosseno(vetores, vetor, texto)
     print(result)

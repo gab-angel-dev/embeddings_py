@@ -1,4 +1,4 @@
-from operacoes.operacoes_01 import produto_vetorial, produto_misto
+from operacoes.operacoes_01 import produto_vetorial, produto_misto, produto_escalar
 
 def modulo_vetor(vetor: list) -> float:
     # O módulo de um vetor é a raiz quadrada da soma dos quadrados de x, y, z: 
@@ -42,8 +42,21 @@ def volume_paralelogramo(v1: list, v2: list, v3: list) -> float:
     else:
         return result
 
-def angulo_vetores():
-    ...
+def angulo_cosseno(v1: list, v2: list) -> float:
+    # Calcula o cosseno do angulo entre dois vetores
+    # cos(θ) = (v1 · v2) / (|v1| × |v2|)
+
+    escalar_resultante = produto_escalar(v1, v2)
+    modulo_v1, modulo_v2 = modulo_vetor(v1), modulo_vetor(v2)
+
+    if modulo_v1 == 0 or modulo_v2 == 0:
+        return 0.0
+    
+    cos = (escalar_resultante) / (modulo_v1 * modulo_v2)
+
+    return cos
+
+    
 
 
 
@@ -53,3 +66,4 @@ if __name__ == "__main__":
     print(area_paralelogramo([1, 2, 0], [0, 3, 1]))
     print(area_triangulo([1, 2, 0], [0, 3, 1]))
     print(volume_paralelogramo([1, 2, 0], [0, 3, 1], [3, 7, -3]))
+    print(angulo_cosseno([2, 1, -1], [1, -1, -2]))

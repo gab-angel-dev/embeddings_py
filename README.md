@@ -19,7 +19,7 @@ Em vez de usar bibliotecas prontas como NumPy ou scikit-learn, decidi implementa
 ├── main.py                          # Ponto de entrada: pipeline de embeddings
 ├── embeddings/
 │   ├── gerar_embeddings.py          # Geração de vetores a partir de texto
-│   └── similaridade_vetores.py      # Busca por similaridade via produto escalar
+│   └── similaridade_vetores.py      # Busca por similaridade via produto escalar e cosseno
 ├── operacoes/
 │   ├── operacoes_01.py              # Operações fundamentais de vetores
 │   ├── operacoes_02.py              # Módulo, áreas e volumes
@@ -47,6 +47,7 @@ Em vez de usar bibliotecas prontas como NumPy ou scikit-learn, decidi implementa
 | `area_paralelogramo(v1, v2)` | Área do paralelogramo formado por dois vetores |
 | `area_triangulo(v1, v2)` | Área do triângulo formado por dois vetores |
 | `volume_paralelogramo(v1, v2, v3)` | Volume do paralelepípedo |
+| `angulo_cosseno(v1, v2)` | Cosseno entre dois vetores |
 
 ### Verificações (`operacoes/verificacoes.py`)
 
@@ -62,7 +63,7 @@ Uma implementação minimalista que simula o conceito de embeddings textuais:
 
 **1. Geração de Embeddings** — converte qualquer texto em um vetor de 26 dimensões, onde cada posição representa a frequência de uma letra do alfabeto.
 
-**2. Busca por Similaridade** — compara vetores usando produto escalar para encontrar o texto mais similar a uma query.
+**2. Busca por Similaridade** — compara vetores usando produto escalar ou cosseno para encontrar o texto mais similar a uma query.
 
 ```
 Texto: "cachorro"  →  Embedding: [1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0]
@@ -121,7 +122,7 @@ Este projeto é uma versão ultra-simplificada do que sistemas como Word2Vec ou 
 Texto → Representação Numérica (vetor) → Comparação por Similaridade → Resultado
 ```
 
-A ideia central é que textos com palavras parecidas terão distribuições de letras parecidas, gerando vetores próximos no espaço matemático. A similaridade é medida pelo **produto escalar**: quanto maior o valor, mais similares os vetores.
+A ideia central é que textos com palavras parecidas terão distribuições de letras parecidas, gerando vetores próximos no espaço matemático. A similaridade é medida pela **similaridade de cosseno**: quanto mais próximo de 1, mais similares os vetores.
 
 > ⚠️ Em produção, embeddings reais usam redes neurais e centenas ou milhares de dimensões. Aqui o objetivo é entender o **conceito**, não replicar a performance.
 
@@ -131,7 +132,7 @@ A ideia central é que textos com palavras parecidas terão distribuições de l
 
 - Álgebra Linear aplicada (vetores, produtos, módulo)
 - Representação vetorial de dados textuais
-- Busca por similaridade com produto escalar
+- Busca por similaridade com cosseno e produto escalar
 - Organização modular de código Python
 - Boas práticas com `if __name__ == '__main__'`
 
@@ -139,10 +140,8 @@ A ideia central é que textos com palavras parecidas terão distribuições de l
 
 ## 🔮 Próximos Passos
 
-- [ ] Implementar cosseno de similaridade (mais robusto que produto escalar puro)
 - [ ] Adicionar normalização TF-IDF para embeddings mais expressivos
 - [ ] Cobrir operações com testes unitários (`pytest`)
-- [ ] Implementar `angulo_vetores()` em `operacoes_02.py`
 ---
 
 ## 🤝 Contribuições

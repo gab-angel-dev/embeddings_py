@@ -1,5 +1,5 @@
 from embeddings.gerar_embeddings import gerar_embeddings
-from embeddings.similaridade_vetores import calcular_similaridade
+from embeddings.similaridade_vetores import similaridade_cosseno
 
 
 
@@ -22,7 +22,7 @@ if __name__ == '__main__':
             vetor = gerar_embeddings(texto)
             break
     
-    print(calcular_similaridade(vetores, vetor, textos))
+    print(similaridade_cosseno(vetores, vetor, textos))
 
 
     
