@@ -16,7 +16,7 @@ def soma(v1: list, v2: list) -> list:
 
     for i in range(len(v1)):
         sum = v1[i] + v2[i]
-        soma.append(sum)
+        result.append(sum)
 
     return result
 
